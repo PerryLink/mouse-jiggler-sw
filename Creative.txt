@@ -1,0 +1,77 @@
+### 1. 🆔 产品身份卡 (Product Identity)
+
+*决定项目的第一印象,生死攸关。*
+
+* **项目代号 (Internal Code):** `Project-091`
+* **最终命名 (Public Name):** `mouse-jiggler-sw**`
+* **一句话标语 (Slogan):** [防止休眠] + [模拟微动]。解决了公司电脑自动锁屏或 IM 软件状态变为“离开”的麻烦（摸鱼神器）。
+* **核心痛点 (The "Ouch" Point):** [防止休眠] + [模拟微动]。解决了公司电脑自动锁屏或 IM 软件状态变为“离开”的麻烦（摸鱼神器）。
+* **目标受众 (Target Audience):** Python开发者、CLI工具用户、技术极客
+* **CLI 命令名:** `mouse-jiggler-sw`
+
+### 2. 🎯 MVP 范围界定 (Scope Definition)
+
+*防止功能蔓延 (Scope Creep),确保 24 小时内能写完。*
+
+* **核心功能 (Must-Have):** `pyautogui`。每隔 60 秒将鼠标向左移 1 像素，再移回来。
+* **暂不开发 (Nice-to-Have):** 图形界面、配置文件持久化、多语言支持
+* **输入 (Input):** 命令行参数或交互式输入
+* **输出 (Output):** 终端打印或文件生成
+
+### 3. 🧠 核心逻辑与算法 (Core Logic & Algo)
+
+*这是项目的"大脑"。*
+
+* **核心依赖库 (Key Dependencies):** `pyautogui`。每隔 60 秒将鼠标向左移 1 像素，再移回来。
+* **伪代码/流程图 (Logic Flow):**
+> 1. 解析命令行参数
+> 2. 验证输入数据
+> 3. 执行核心业务逻辑
+> 4. 格式化输出结果
+> 5. 处理异常情况
+
+* **异常处理策略:** 使用 rich 库提供友好的错误提示,避免打印原始 traceback
+
+### 4. 🦴 代码结构骨架 (File Structure)
+
+*标准化目录结构,方便批量维护。*
+
+```text
+mouse-jiggler-sw**/
+├── .github/
+│   └── workflows/
+│       ├── test.yml
+│       └── publish.yml
+├── src/
+│   └── mouse_jiggler_sw**/
+│       ├── __init__.py
+│       ├── __main__.py
+│       ├── cli.py
+│       ├── core.py
+│       └── utils.py
+├── tests/
+├── .gitignore
+├── LICENSE
+├── README.md
+├── pyproject.toml
+└── poetry.lock
+```
+
+### 5. ✨ 视觉与传播设计 (Visuals & Virality)
+
+*这是获取 Star 的关键。*
+
+* **视觉钩子 (Visual Hook):** [爽点]。GIF 展示：双手离开键盘，屏幕上的鼠标指针每隔一会“鬼畜”地抖动一下，证明它还活着。
+* **Logo 概念:** 使用相关的 Emoji 组合
+* **应用场景示例 (Use Case):** 在 README 中展示最核心的使用场景
+* **社交媒体文案 (Tweet Draft):** "刚刚开源了 mouse-jiggler-sw** - [防止休眠] + [模拟微动]。解决了公司电脑自动锁屏或 IM 软件状态变为“离开”的麻烦（摸鱼神器）。 #python #opensource #cli"
+
+---
+
+## 📋 项目原始描述
+
+**[91] `mouse-jiggler-sw**`
+
+1. **概念内核:** [防止休眠] + [模拟微动]。解决了公司电脑自动锁屏或 IM 软件状态变为“离开”的麻烦（摸鱼神器）。
+2. **实现路径:** `pyautogui`。每隔 60 秒将鼠标向左移 1 像素，再移回来。
+3. **爆点预设:** [爽点]。GIF 展示：双手离开键盘，屏幕上的鼠标指针每隔一会“鬼畜”地抖动一下，证明它还活着。
