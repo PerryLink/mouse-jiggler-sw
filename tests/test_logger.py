@@ -1,5 +1,6 @@
 import logging
 import tempfile
+import pytest
 from pathlib import Path
 from mouse_jiggler.logger import setup_logger
 
@@ -57,3 +58,10 @@ def test_setup_logger_respects_level():
             assert "should appear" in content
         finally:
             _close_logger(logger)
+
+
+def test_setup_logger_raises_on_invalid_level():
+    with tempfile.TemporaryDirectory() as tmpdir:
+        log_file = Path(tmpdir) / "test.log"
+        with pytest.raises(ValueError, match="Invalid log level"):
+            setup_logger(log_file, "INVALID_LEVEL")

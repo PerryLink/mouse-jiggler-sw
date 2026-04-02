@@ -7,10 +7,13 @@ def setup_logger(log_file: Path, level: str = "INFO") -> logging.Logger:
     """设置并返回 rotating file logger。"""
     log_file.parent.mkdir(parents=True, exist_ok=True)
 
-    # 使用文件路径作为 logger 名称的一部分，确保每次调用得到独立 logger
-    logger_name = f"mouse_jiggler.{hash(str(log_file.resolve()))}"
-    logger = logging.getLogger(logger_name)
-    logger.setLevel(getattr(logging, level.upper(), logging.INFO))
+    logger = logging.getLogger("mouse_jiggler")
+
+    numeric_level = getattr(logging, level.upper(), None)
+    if numeric_level is None:
+        raise ValueError(f"Invalid log level: {level!r}")
+    logger.setLevel(numeric_level)
+    logger.propagate = False
 
     # 避免重复添加 handler
     if logger.handlers:
