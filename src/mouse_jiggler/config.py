@@ -1,3 +1,4 @@
+import logging as _logging
 import threading
 from pathlib import Path
 from typing import Any
@@ -40,7 +41,8 @@ class Config:
             raw = yaml.safe_load(self._file.read_text(encoding="utf-8")) or {}
             if not isinstance(raw, dict):
                 raw = {}
-        except Exception:
+        except (OSError, yaml.YAMLError) as e:
+            _logging.warning("Failed to load config from %s: %s. Using defaults.", self._file, e)
             raw = {}
 
         merged = {**DEFAULT_CONFIG, **raw}

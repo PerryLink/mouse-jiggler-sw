@@ -16,7 +16,7 @@ def test_default_config_values():
 def test_load_config_from_file():
     with tempfile.TemporaryDirectory() as tmpdir:
         config_file = Path(tmpdir) / "config.yaml"
-        config_file.write_text("interval: 30\ndistance: 2\nlog_level: DEBUG\n")
+        config_file.write_text("interval: 30\ndistance: 2\nlog_level: DEBUG\n", encoding="utf-8")
         cfg = Config(config_file)
         assert cfg.get("interval") == 30
         assert cfg.get("distance") == 2
@@ -43,7 +43,7 @@ def test_missing_config_file_creates_default():
 def test_partial_config_uses_defaults_for_missing_keys():
     with tempfile.TemporaryDirectory() as tmpdir:
         config_file = Path(tmpdir) / "config.yaml"
-        config_file.write_text("interval: 45\n")
+        config_file.write_text("interval: 45\n", encoding="utf-8")
         cfg = Config(config_file)
         assert cfg.get("interval") == 45
         assert cfg.get("distance") == DEFAULT_CONFIG["distance"]
@@ -52,7 +52,7 @@ def test_partial_config_uses_defaults_for_missing_keys():
 def test_invalid_yaml_uses_defaults():
     with tempfile.TemporaryDirectory() as tmpdir:
         config_file = Path(tmpdir) / "config.yaml"
-        config_file.write_text(":::invalid yaml:::\n")
+        config_file.write_text(":::invalid yaml:::\n", encoding="utf-8")
         cfg = Config(config_file)
         assert cfg.get("interval") == DEFAULT_CONFIG["interval"]
 
@@ -88,3 +88,14 @@ def test_thread_safe_reload():
             t.join()
 
         assert errors == []
+
+        # 验证并发后状态仍然合法
+        assert cfg.get("interval") == DEFAULT_CONFIG["interval"]
+        assert cfg.get("distance") == DEFAULT_CONFIG["distance"]
+
+
+def test_get_unknown_key_returns_none():
+    with tempfile.TemporaryDirectory() as tmpdir:
+        config_file = Path(tmpdir) / "config.yaml"
+        cfg = Config(config_file)
+        assert cfg.get("nonexistent_key") is None
