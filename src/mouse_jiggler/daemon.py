@@ -78,7 +78,7 @@ class DaemonManager:
             "stdin": subprocess.DEVNULL,
             "stdout": subprocess.DEVNULL,
             "stderr": subprocess.DEVNULL,
-            "close_fds": True,
+            "close_fds": sys.platform != "win32",  # Windows 不支持 close_fds 同时重定向 stdio
         }
         if sys.platform == "win32":
             kwargs["creationflags"] = subprocess.CREATE_NO_WINDOW | subprocess.DETACHED_PROCESS

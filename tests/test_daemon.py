@@ -20,6 +20,8 @@ def test_status_not_running_when_pid_file_is_stale():
         dm.pid_file.parent.mkdir(parents=True, exist_ok=True)
         dm.pid_file.write_text("999999999")
         assert dm.is_running() is False
+        # 验证 stale PID 文件已被清理
+        assert not dm.pid_file.exists()
 
 
 def test_write_and_read_pid():
