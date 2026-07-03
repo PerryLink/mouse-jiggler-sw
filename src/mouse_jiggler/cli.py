@@ -28,11 +28,6 @@ def _get_console() -> Console:
     return Console(file=sys.stdout, highlight=False, markup=True, force_terminal=False)
 
 
-# 模块级 console：供外部 patch("mouse_jiggler.cli.console") 使用
-# 运行时不通过此对象输出（各函数内部用 _get_console()）
-console = _get_console()
-
-
 def create_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="mouse-jiggler",
@@ -153,6 +148,9 @@ def cmd_run_daemon(config_file: Path) -> None:
     def handle_shutdown(signum, frame):
         jiggler.stop()
 
+    # 注意：Windows 上 psutil.Process.terminate() 使用 TerminateProcess()
+    # 而非发送 SIGTERM 信号，因此 handle_shutdown 在 Windows 上可能不被调用。
+    # 对于鼠标抖动工具，进程被终止时会直接退出，这是可接受的行为。
     signal.signal(signal.SIGTERM, handle_shutdown)
     if hasattr(signal, "SIGINT"):
         signal.signal(signal.SIGINT, handle_shutdown)
@@ -178,9 +176,9 @@ def _start_config_watcher(cfg: Config, config_file: Path) -> None:
                 )
 
     observer = Observer()
+    observer.daemon = True  # 设置为守护线程，主线程退出时自动终止
     observer.schedule(_Handler(), str(config_file.parent), recursive=False)
-    t = threading.Thread(target=observer.start, daemon=True)
-    t.start()
+    observer.start()
 
 
 def main() -> None:
