@@ -56,3 +56,10 @@ class Config:
     def get_all(self) -> dict[str, Any]:
         with self._lock:
             return dict(self._data)
+
+    def save(self, data: dict) -> None:
+        """将配置数据带注释头写入文件（线程安全）。"""
+        content = _CONFIG_COMMENT + yaml.dump(data, default_flow_style=False)
+        with self._lock:
+            self._file.write_text(content, encoding="utf-8")
+        self.reload()

@@ -2,6 +2,7 @@
 
 import argparse
 import os
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -64,14 +65,12 @@ def cmd_start(interval: Optional[int], distance: Optional[int]) -> None:
 
     # 如果命令行传了参数，写入配置文件
     if interval is not None or distance is not None:
-        import yaml
         data = cfg.get_all()
         if interval is not None:
             data["interval"] = interval
         if distance is not None:
             data["distance"] = distance
-        DEFAULT_CONFIG_FILE.write_text(yaml.dump(data), encoding="utf-8")
-        cfg.reload()
+        cfg.save(data)
 
     dm = DaemonManager()
     try:
@@ -128,7 +127,7 @@ def cmd_config() -> None:
     Config(DEFAULT_CONFIG_FILE)  # 确保配置文件存在
     editor = os.environ.get("EDITOR", "notepad" if sys.platform == "win32" else "nano")
     con.print(f"Opening config: [cyan]{DEFAULT_CONFIG_FILE}[/cyan]")
-    os.system(f'"{editor}" "{DEFAULT_CONFIG_FILE}"')
+    subprocess.run([editor, str(DEFAULT_CONFIG_FILE)], check=False)
 
 
 def cmd_run_daemon(config_file: Path) -> None:
