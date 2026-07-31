@@ -2,9 +2,9 @@
 name = "mouse-jiggler-sw"
 version = "0.1.0"
 description = "防止电脑休眠的鼠标抖动工具 — 摸鱼神器"
-authors = ["Your Name <your@email.com>"]
+authors = ["PerryLink <novelnexusai@outlook.com>"]
 readme = "README.md"
-license = "MIT"
+license = "Apache-2.0"
 packages = [{include = "mouse_jiggler", from = "src"}]
 
 [tool.poetry.scripts]
