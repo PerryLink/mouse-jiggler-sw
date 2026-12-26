@@ -11,7 +11,7 @@ packages = [{include = "mouse_jiggler", from = "src"}]
 mouse-jiggler = "mouse_jiggler.cli:main"
 
 [tool.poetry.dependencies]
-python = "^3.9"
+python = "^3.10"
 pyautogui = "^0.9.54"
 PyYAML = "^6.0"
 watchdog = "^4.0"

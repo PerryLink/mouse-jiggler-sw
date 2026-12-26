@@ -2,9 +2,8 @@
 
 Keep your computer awake. Prevent auto-lock, idle timeouts, and "Away" status in messaging apps — without touching any system settings.
 
-[![PyPI version](https://badge.fury.io/py/mouse-jiggler-sw.svg)](https://badge.fury.io/py/mouse-jiggler-sw)
 [![Tests](https://github.com/PerryLink/mouse-jiggler-sw/actions/workflows/test.yml/badge.svg)](https://github.com/PerryLink/mouse-jiggler-sw/actions)
-[![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)](https://github.com/PerryLink/mouse-jiggler-sw)
 
@@ -27,7 +26,7 @@ Keep your computer awake. Prevent auto-lock, idle timeouts, and "Away" status in
 
 ```bash
 # Install
-pip install mouse-jiggler-sw
+pip install git+https://github.com/PerryLink/mouse-jiggler-sw.git
 
 # Start (runs in background)
 mouse-jiggler start
@@ -134,7 +133,7 @@ Licensed under the [Apache License 2.0](LICENSE).
 
 ```bash
 # 安装
-pip install mouse-jiggler-sw
+pip install git+https://github.com/PerryLink/mouse-jiggler-sw.git
 
 # 启动（后台运行）
 mouse-jiggler start

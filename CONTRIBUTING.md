@@ -27,7 +27,7 @@ For questions or discussions, you can also reach out by email: [novelnexusai@out
 
 ## Development Environment Setup
 
-**Prerequisites:** Python 3.9+, [Poetry](https://python-poetry.org/)
+**Prerequisites:** Python 3.10+, [Poetry](https://python-poetry.org/)
 
 ```bash
 # 1. Fork and clone the repository
